@@ -1,0 +1,390 @@
+/* =========================================================
+   KalaDiBali — Shared Stylesheet
+   Tema: "Waktu yang Melingkar di Bali"
+   Palette gold/terracotta di atas dasar malam tropis
+========================================================= */
+
+:root{
+  --bg:        #14171D;
+  --bg-soft:   #1A1E26;
+  --surface:   #20242E;
+  --surface-2: #262B36;
+  --gold:      #C9A227;
+  --gold-light:#E6C667;
+  --terracotta:#B06A3F;
+  --sage:      #6E8568;
+  --ivory:     #F2EBDC;
+  --muted:     #9CA1AC;
+  --line:      rgba(242,235,220,0.12);
+
+  --font-display: "Fraunces", "Georgia", serif;
+  --font-body:    "Outfit", "Segoe UI", sans-serif;
+
+  --radius: 2px;
+  --container: 1180px;
+}
+
+*{ box-sizing: border-box; }
+html{ scroll-behavior: smooth; }
+body{
+  margin:0;
+  background: var(--bg);
+  color: var(--ivory);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+img{ max-width:100%; display:block; }
+a{ color: var(--gold-light); text-decoration:none; }
+a:hover{ color: var(--gold); }
+
+.container-kala{
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+h1,h2,h3,h4{
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  margin: 0 0 .5em;
+  color: var(--ivory);
+}
+h1{ font-size: clamp(2.4rem, 5vw, 4.2rem); line-height:1.05; font-weight:500; }
+h2{ font-size: clamp(1.9rem, 3.4vw, 2.8rem); }
+h3{ font-size: 1.4rem; }
+
+.eyebrow{
+  font-family: var(--font-body);
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-size: .72rem;
+  color: var(--gold);
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-bottom: 14px;
+}
+.eyebrow::before{
+  content:"";
+  width: 22px; height:1px;
+  background: var(--gold);
+  display:inline-block;
+}
+
+p.lead-kala{
+  color: var(--muted);
+  font-size: 1.08rem;
+  max-width: 620px;
+}
+
+/* ---------- focus visibility ---------- */
+a:focus-visible, button:focus-visible, input:focus-visible,
+textarea:focus-visible, select:focus-visible{
+  outline: 2px solid var(--gold-light);
+  outline-offset: 3px;
+}
+
+/* ============== NAVBAR ============== */
+.kala-nav{
+  position: fixed;
+  top:0; left:0; right:0;
+  z-index: 1000;
+  background: transparent;
+  border-bottom: 1px solid transparent;
+  transition: background .35s ease, border-color .35s ease, padding .35s ease;
+  padding: 22px 0;
+}
+.kala-nav.scrolled{
+  background: rgba(20,23,29,0.92);
+  backdrop-filter: blur(8px);
+  border-bottom-color: var(--line);
+  padding: 12px 0;
+}
+.kala-nav .container-kala{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.kala-brand{
+  display:flex; align-items:center; gap:10px;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  color: var(--ivory) !important;
+  font-weight:600;
+}
+.kala-brand .sun{
+  width: 26px; height:26px;
+}
+.kala-links{
+  display:flex; gap: 34px; list-style:none; margin:0; padding:0;
+}
+.kala-links a{
+  color: var(--ivory);
+  font-size: .86rem;
+  text-transform: uppercase;
+  letter-spacing: 1.4px;
+  position:relative;
+  padding-bottom:6px;
+}
+.kala-links a::after{
+  content:"";
+  position:absolute; left:0; bottom:0;
+  width:0; height:1px;
+  background: var(--gold);
+  transition: width .25s ease;
+}
+.kala-links a:hover::after, .kala-links a.active::after{ width:100%; }
+.kala-links a.active{ color: var(--gold-light); }
+
+.nav-toggle{
+  display:none;
+  background:none; border:1px solid var(--line);
+  width:42px; height:42px; border-radius:var(--radius);
+  color: var(--ivory);
+  font-size:1.2rem;
+  cursor:pointer;
+}
+
+@media (max-width: 900px){
+  .nav-toggle{ display:block; }
+  .kala-links{
+    position:fixed; top:0; right:0; height:100vh; width: min(78vw, 320px);
+    background: var(--bg-soft);
+    flex-direction:column;
+    padding: 100px 32px 32px;
+    gap: 26px;
+    transform: translateX(100%);
+    transition: transform .35s ease;
+    border-left:1px solid var(--line);
+  }
+  .kala-links.open{ transform: translateX(0); }
+}
+
+/* ============== KALA SUN MOTIF (signature) ============== */
+.kala-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: #f1f5f9; /* atau warna teks yang kamu pakai */
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.brand-logo {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  display: block;
+}
+
+/* ============== HERO ============== */
+.hero{
+  position: relative;
+  min-height: 100vh;
+  display:flex; align-items:center;
+  background: linear-gradient(180deg, rgba(20,23,29,.35), rgba(20,23,29,.92) 85%),
+              url('https://images.unsplash.com/photo-1537996194471-e657df975ab4?q=80&w=1800&auto=format&fit=crop') center/cover no-repeat;
+  padding-top: 120px;
+}
+.hero-grid{
+  display:grid;
+  grid-template-columns: 1.3fr .7fr;
+  gap: 50px;
+  align-items: end;
+}
+.hero .kala-sun{ --r:130px; opacity:.9; }
+@media (max-width: 900px){
+  .hero-grid{ grid-template-columns: 1fr; }
+}
+.hero-actions{ display:flex; gap:18px; margin-top: 30px; flex-wrap:wrap; }
+
+.btn-kala{
+  display:inline-flex; align-items:center; gap:10px;
+  padding: 14px 28px;
+  border: 1px solid var(--gold);
+  color: var(--ivory);
+  background: transparent;
+  text-transform: uppercase;
+  letter-spacing: 1.6px;
+  font-size: .8rem;
+  border-radius: var(--radius);
+  cursor:pointer;
+  transition: background .25s ease, color .25s ease;
+}
+.btn-kala:hover{ background: var(--gold); color: var(--bg); }
+.btn-kala.solid{ background: var(--gold); color: var(--bg); }
+.btn-kala.solid:hover{ background: var(--gold-light); }
+
+/* ============== SECTION GENERIC ============== */
+section{ padding: 110px 0; position:relative; }
+.section-alt{ background: var(--bg-soft); }
+.section-head{
+  display:flex; justify-content:space-between; align-items:flex-end; gap:30px;
+  margin-bottom: 56px; flex-wrap:wrap;
+}
+
+/* divider made of sun motif ticks (signature reused as a rule) */
+.kala-divider{
+  display:flex; align-items:center; gap:14px;
+  margin: 0 0 50px;
+  color: var(--muted);
+  font-size:.78rem;
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+.kala-divider::before,.kala-divider::after{
+  content:""; flex:1; height:1px; background: var(--line);
+}
+
+/* ============== CARDS ============== */
+.kala-card{
+  background: var(--surface);
+  border: 1px solid var(--line);
+  overflow:hidden;
+  transition: transform .3s ease, border-color .3s ease;
+}
+.kala-card:hover{ transform: translateY(-6px); border-color: var(--gold); }
+.kala-card .img-wrap{ aspect-ratio: 4/3; overflow:hidden; }
+.kala-card img{ width:100%; height:100%; object-fit:cover; transition: transform .5s ease; }
+.kala-card:hover img{ transform: scale(1.08); }
+.kala-card .body{ padding: 22px 24px 26px; }
+.kala-card .tag{
+  display:inline-block;
+  font-size:.68rem; letter-spacing:1.4px; text-transform:uppercase;
+  color: var(--gold); border:1px solid var(--gold); padding:3px 10px; margin-bottom:12px;
+}
+
+/* filter pills */
+.filter-bar{ display:flex; gap:12px; flex-wrap:wrap; margin-bottom: 40px; }
+.filter-pill{
+  background:transparent; border:1px solid var(--line); color: var(--muted);
+  padding: 8px 20px; font-size:.78rem; letter-spacing:1.2px; text-transform:uppercase;
+  cursor:pointer; transition: all .2s ease; border-radius: 999px;
+}
+.filter-pill.active, .filter-pill:hover{ border-color: var(--gold); color: var(--gold-light); }
+
+/* counters */
+.stat-row{ display:flex; gap:60px; flex-wrap:wrap; }
+.stat{ }
+.stat .num{ font-family: var(--font-display); font-size: 3rem; color: var(--gold-light); }
+.stat .label{ color: var(--muted); font-size:.85rem; text-transform:uppercase; letter-spacing:1.4px; }
+
+/* table */
+.table-kala{ width:100%; border-collapse: collapse; }
+.table-kala th, .table-kala td{
+  padding: 16px 18px; border-bottom: 1px solid var(--line); text-align:left;
+}
+.table-kala th{
+  text-transform:uppercase; letter-spacing:1.4px; font-size:.74rem; color: var(--gold);
+  font-weight:500;
+}
+.table-kala tr:hover td{ background: rgba(201,162,39,0.05); }
+.table-kala td .name{ color: var(--ivory); font-family: var(--font-display); font-size:1.05rem; }
+.table-kala img.thumb{ width:64px; height:64px; object-fit:cover; }
+
+/* accordion */
+.kala-accordion-item{ border-bottom:1px solid var(--line); }
+.kala-accordion-trigger{
+  width:100%; background:none; border:none; color: var(--ivory);
+  text-align:left; padding: 22px 4px; font-family: var(--font-display); font-size:1.15rem;
+  display:flex; justify-content:space-between; align-items:center; cursor:pointer;
+}
+.kala-accordion-trigger .plus{ color: var(--gold); transition: transform .3s ease; font-size:1.4rem; }
+.kala-accordion-trigger[aria-expanded="true"] .plus{ transform: rotate(45deg); }
+.kala-accordion-panel{
+  max-height:0; overflow:hidden; transition: max-height .35s ease;
+  color: var(--muted); padding: 0 4px;
+}
+.kala-accordion-panel p{ padding-bottom:22px; margin:0; max-width: 640px; }
+
+/* form */
+.form-kala label{
+  display:block; font-size:.75rem; letter-spacing:1.4px; text-transform:uppercase;
+  color: var(--muted); margin-bottom:8px;
+}
+.form-kala .field{ margin-bottom: 22px; }
+.form-kala input, .form-kala select, .form-kala textarea{
+  width:100%; background: var(--surface); border:1px solid var(--line); color: var(--ivory);
+  padding: 13px 16px; font-family: var(--font-body); font-size:.95rem; border-radius: var(--radius);
+}
+.form-kala input:focus, .form-kala select:focus, .form-kala textarea:focus{
+  border-color: var(--gold); outline:none;
+}
+.form-kala .error-msg{
+  color: #D98B6B; font-size:.78rem; margin-top:6px; min-height: 1.1em; display:block;
+}
+.form-kala .field.invalid input, .form-kala .field.invalid select, .form-kala .field.invalid textarea{
+  border-color:#D98B6B;
+}
+.form-status{
+  margin-top:18px; padding:14px 18px; border:1px solid var(--sage); color: var(--sage);
+  display:none;
+}
+.form-status.show{ display:block; }
+
+/* testimonial */
+.testi-slide{ display:none; }
+.testi-slide.active{ display:block; animation: fadeIn .5s ease; }
+@keyframes fadeIn{ from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:translateY(0);} }
+.testi-nav{ display:flex; gap:10px; margin-top:26px; }
+.testi-dot{ width:9px; height:9px; border-radius:50%; background: var(--line); border:none; cursor:pointer; }
+.testi-dot.active{ background: var(--gold); }
+
+/* footer */
+footer{
+  background: #100F12;
+  border-top: 1px solid var(--line);
+  padding: 70px 0 30px;
+}
+footer .foot-grid{
+  display:grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 40px;
+}
+footer h4{ font-size:.85rem; letter-spacing:1.6px; text-transform:uppercase; color: var(--gold); }
+footer ul{ list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:10px; }
+footer ul a{ color: var(--muted); font-size:.92rem; }
+footer ul a:hover{ color: var(--gold-light); }
+.foot-bottom{
+  margin-top: 50px; padding-top: 24px; border-top:1px solid var(--line);
+  display:flex; justify-content:center; color: var(--muted); font-size:.8rem; flex-wrap:wrap; gap:10px;
+}
+@media (max-width: 800px){ footer .foot-grid{ grid-template-columns: 1fr 1fr; } }
+
+/* reveal on scroll */
+.reveal{ opacity:0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+.reveal.in{ opacity:1; transform:none; }
+
+/* page header (non-home pages) */
+.page-header{
+  padding: 170px 0 70px;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg-soft);
+}
+
+/* video block */
+.video-kala{
+  width:100%; border:1px solid var(--line);
+}
+
+/* lightbox */
+.lightbox{
+  position:fixed; inset:0; background: rgba(10,10,12,0.92);
+  display:none; align-items:center; justify-content:center; z-index:2000; padding: 30px;
+}
+.lightbox.open{ display:flex; }
+.lightbox img{ max-height:85vh; max-width: 90vw; border:1px solid var(--gold); }
+.lightbox-close{
+  position:absolute; top:24px; right:34px; background:none; border:none; color:var(--ivory);
+  font-size:2rem; cursor:pointer;
+}
+
+/* map */
+.map-kala iframe{ width:100%; height: 360px; border:1px solid var(--line); filter: grayscale(.3) brightness(.85); }
+
+/* utility */
+.text-gold{ color: var(--gold-light) !important; }
+.mt-kala{ margin-top: 60px; }
